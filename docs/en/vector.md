@@ -4,7 +4,7 @@ file_authors_:
 - WangZhiZun <some@example.com>
 ---
 
-# Vector {#sec:vector}
+# 向量 {#sec:vector}
 
 ## Supported Version
 
@@ -68,9 +68,10 @@ There are 7 non-privileged CSRs:
 * vlenb
 
   Vector Length Register (VLEN), expressed in bytes to indicate vector width.
-* Additionally, vector state maintenance functionality is supported. The VS bits
-  are defined at mstatus[10:9], which can be used to determine whether
-  vector-related registers need to be saved during context switches.
+* 
+Additionally, vector state maintenance functionality is supported. The VS bits
+are defined at mstatus[10:9], which can be used to determine whether
+vector-related registers need to be saved during context switches.
 
 ## Vector-related exceptions
 

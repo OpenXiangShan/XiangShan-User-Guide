@@ -3,7 +3,7 @@ file_authors_:
 - zengjinhong <zengjinhong21@mails.ucas.ac.cn>
 ---
 
-# Exception and Interrupt {#sec:exception-and-interrupt}
+# 异常与中断 {#sec:exception-and-interrupt}
 
 ## Overview
 
@@ -64,34 +64,34 @@ Table: List of exceptions supported by {{processor_name}}
 | Exception number |                         Trap cause                         |       tval update value       |            tval2 update value            |
 | :--------------: | :--------------------------------------------------------: | :---------------------------: | :--------------------------------------: |
 |        0         |               Instruction address misaligned               |               0               |                    0                     |
-|        1         | Instruction fetch permission exception (non-page-crossing) |   Instruction start address   |                    0                     |
-|        1         |      Instruction fetch permission fault (cross-page)       |    Next page head address     |                    0                     |
-|        2         |                    Illegal instruction                     | Illegal instruction encoding  |                    0                     |
+|        1         | Instruction fetch permission exception (non-page-crossing) |            指令起始地址             |                    0                     |
+|        1         |      Instruction fetch permission fault (cross-page)       |            下一页首地址             |                    0                     |
+|        2         |                    Illegal instruction                     |            非法指令编码             |                    0                     |
 |        3         |                         Breakpoint                         | Exception instruction address |                    0                     |
 |        3         |                     EBREAK instruction                     |               0               |                    0                     |
-|        4         |                  LOAD address misaligned                   |     Access start address      |                    0                     |
-|        5         |                 LOAD Permission Exception                  |  Actual fault start address   |                    0                     |
-|        6         |                STORE/AMO Address Misaligned                |     Access start address      |                    0                     |
-|        7         |               STORE/AMO permission exception               |  Actual fault start address   |                    0                     |
+|        4         |                  LOAD address misaligned                   |            访存的起始地址            |                    0                     |
+|        5         |                 LOAD Permission Exception                  |        实际 fault 的起始地址         |                    0                     |
+|        6         |                STORE/AMO Address Misaligned                |            访存的起始地址            |                    0                     |
+|        7         |               STORE/AMO permission exception               |        实际 fault 的起始地址         |                    0                     |
 |        8         |                          U-ECALL                           |               0               |                    0                     |
 |        9         |                          S-ECALL                           |               0               |                    0                     |
 |        10        |                          VS-ECALL                          |               0               |                    0                     |
 |        11        |                          M-ECALL                           |               0               |                    0                     |
-|        12        |         Instruction Page Fault (Non-page-crossing)         |   Instruction start address   |                    0                     |
-|        12        |           Instruction page fault (page-crossing)           |    Next page head address     |                    0                     |
-|        13        |              LOAD page fault (non-cross-page)              |     Access start address      |                    0                     |
-|        13        |              LOAD page fault (page-crossing)               |  Actual fault start address   |                    0                     |
-|        15        |          STORE/AMO Page Fault (Non-page-crossing)          |     Access start address      |                    0                     |
-|        15        |             STORE/AMO page fault (cross-page)              |  Actual fault start address   |                    0                     |
+|        12        |         Instruction Page Fault (Non-page-crossing)         |            指令起始地址             |                    0                     |
+|        12        |           Instruction page fault (page-crossing)           |            下一页首地址             |                    0                     |
+|        13        |              LOAD page fault (non-cross-page)              |            访存的起始地址            |                    0                     |
+|        13        |              LOAD page fault (page-crossing)               |        实际 fault 的起始地址         |                    0                     |
+|        15        |          STORE/AMO Page Fault (Non-page-crossing)          |            访存的起始地址            |                    0                     |
+|        15        |             STORE/AMO page fault (cross-page)              |        实际 fault 的起始地址         |                    0                     |
 |        16        |                   Double Trap Exception                    |               0               | Trap cause code of the second exception. |
-|        19        |                       Hardware error                       |  Actual fault start address   |                    0                     |
-|        20        |      Guest instruction page fault (non-page-crossing)      |   Instruction start address   |            Corresponding GPA             |
-|        20        |         Guest instruction page fault (cross-page)          |    Next page head address     |             Actual fault GPA             |
-|        21        |           Guest LOAD page fault (non-cross-page)           |     Access start address      |            Corresponding GPA             |
-|        21        |             Guest LOAD page fault (cross-page)             |  Actual fault start address   |             Actual fault GPA             |
-|        22        |            Virtualization instruction exception            | Illegal instruction encoding  |                    0                     |
-|        23        |       Guest STORE/AMO page fault (non-page-crossing)       |     Access start address      |            Corresponding GPA             |
-|        23        |          Guest STORE/AMO Page Fault (Cross-page)           |  Actual fault start address   |             Actual fault GPA             |
+|        19        |                       Hardware error                       |        实际 fault 的起始地址         |                    0                     |
+|        20        |      Guest instruction page fault (non-page-crossing)      |            指令起始地址             |                 对应的 GPA                  |
+|        20        |         Guest instruction page fault (cross-page)          |            下一页首地址             |              实际 fault 的 GPA              |
+|        21        |           Guest LOAD page fault (non-cross-page)           |            访存的起始地址            |                 对应的 GPA                  |
+|        21        |             Guest LOAD page fault (cross-page)             |        实际 fault 的起始地址         |              实际 fault 的 GPA              |
+|        22        |            Virtualization instruction exception            |            非法指令编码             |                    0                     |
+|        23        |       Guest STORE/AMO page fault (non-page-crossing)       |            访存的起始地址            |                 对应的 GPA                  |
+|        23        |          Guest STORE/AMO Page Fault (Cross-page)           |        实际 fault 的起始地址         |              实际 fault 的 GPA              |
 
 Note: Xiangshan does not actually have instruction address misalignment
 exceptions.
@@ -141,10 +141,10 @@ Table: {{processor_name}} Supported Interrupt List
 |        11        |    Machine-mode external interrupt (MEI)     |
 |        12        |  Supervisor Guest External Interrupt (SGEI)  |
 |        13        |  Local Counter Overflow Interrupt (LCOFIP)   |
-|      16-23       |           Standard local interrupt           |
-|      24-31       |               Custom interrupt               |
-|      32-47       |           Standard local interrupt           |
-|      48-63       |               Custom interrupt               |
+|      16-23       |                    标准本地中断                    |
+|      24-31       |                    自定义中断                     |
+|      32-47       |                    标准本地中断                    |
+|      48-63       |                    自定义中断                     |
 
 We use machine mode as an example to explain the steps of interrupt handling
 

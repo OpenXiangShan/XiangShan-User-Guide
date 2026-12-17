@@ -3,7 +3,7 @@ file_authors_:
 - Sun Jiru <yuyake02@outlook.com> 
 ---
 
-# Bus Interface {#sec:bus-interface}
+# 总线接口 {#sec:bus-interface}
 
 The bus interface of {{processor_name}} has a width of 256 bits and supports a
 subset of AMBA CHI Issue B or Issue E.b. For detailed information about this
@@ -58,10 +58,10 @@ these channels, the bus interface also includes the following signals.
 
 | Signal Name          | I/O | Functional Description                                |
 | -------------------- | --- | ----------------------------------------------------- |
-| chi_rx_linkactiveack | O   | Determine the status of RX.                           |
-| chi_rx_linkactivereq | I   | Determine the status of RX.                           |
-| chi_tx_linkactiveact | I   | Determine the status of TX.                           |
-| chi_tx_linkactivereq | O   | Determine the status of TX.                           |
+| chi_rx_linkactiveack | O   | 决定 RX 的状态。                                            |
+| chi_rx_linkactivereq | I   | 决定 RX 的状态。                                            |
+| chi_tx_linkactiveact | I   | 决定 TX 的状态。                                            |
+| chi_tx_linkactivereq | O   | 决定 TX 的状态。                                            |
 | chi_rxsactive        | I   | Indicates that there is an ongoing transaction in RX. |
 | chi_txsactive        | O   | Indicates TX has ongoing transactions.                |
 

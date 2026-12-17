@@ -2,7 +2,7 @@
 file_authors_:
 - zengjinhong <zengjinhong21@mails.ucas.ac.cn>
 ---
-# Registers {#sec:registers}
+# 数据寄存器 {#sec:registers}
 
 ## General Purpose Registers
 
@@ -20,13 +20,13 @@ Table: General-purpose registers
 | x3       | gp       | Global Pointer                    | \            |
 | x4       | tp       | Thread pointer                    | \            |
 | x5       | t0       | Temporary/Alternate Link Register | Caller       |
-| x6-7     | t1-2     | Temporary Register                | Caller       |
+| x6-7     | t1-2     | 临时寄存器                             | Caller       |
 | x8       | s0/fp    | Reserved Register/Frame Pointer   | Callee       |
-| x9       | s1       | Saved Register                    | Callee       |
+| x9       | s1       | 保留寄存器                             | Callee       |
 | x10-11   | a0-1     | Function parameters/return values | Caller       |
 | x12-17   | a2-7     | function parameters               | Caller       |
-| x18-27   | s2-11    | Saved Register                    | Callee       |
-| x28-31   | t3-6     | Temporary Register                | Caller       |
+| x18-27   | s2-11    | 保留寄存器                             | Callee       |
+| x28-31   | t3-6     | 临时寄存器                             | Caller       |
 
 ## Floating-Point Registers
 
@@ -38,12 +38,12 @@ Table: Floating-Point Registers
 
 | Register | ABI Name | Description                            | Callee-saved |
 | -------- | -------- | -------------------------------------- | ------------ |
-| f0-7     | ft0-7    | Floating-point Temporary Register      | Caller       |
-| f8-9     | fs0-1    | Floating-point Saved Register          | Callee       |
+| f0-7     | ft0-7    | 浮点临时寄存器                                | Caller       |
+| f8-9     | fs0-1    | 浮点保留寄存器                                | Callee       |
 | f10-11   | fa0-1    | Floating-Point Arguments/Return Values | Caller       |
 | f12-17   | fa2-7    | Floating-point Argument                | Caller       |
-| f18-27   | fs2-11   | Floating-point Saved Register          | Callee       |
-| f28-31   | ft8-11   | Floating-point Temporary Register      | Caller       |
+| f18-27   | fs2-11   | 浮点保留寄存器                                | Callee       |
+| f28-31   | ft8-11   | 浮点临时寄存器                                | Caller       |
 
 The {{processor_name}} supports both single-precision and double-precision
 floating-point operations. When performing single-precision floating-point
