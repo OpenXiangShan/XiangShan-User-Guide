@@ -4,7 +4,7 @@ file_authors_:
 - Yujunjie <yujunjie21@mails.ucas.ac.cn>
 ---
 
-# Memory Model {#sec:memory-model}
+# 内存模型 {#sec:memory-model}
 
 ## Overview of Memory Model
 
@@ -520,20 +520,20 @@ listed in the following table
 | **module** | **Possible Exceptions**         | ** processing flow **                                                                             |
 | ---------- | ------------------------------- | ------------------------------------------------------------------------------------------------- |
 | ITLB       |                                 |                                                                                                   |
-|            | Generate inst page fault        | Deliver to Icache or IFU for processing based on the request source                               |
-|            | Generate inst guest page fault  | Deliver to Icache or IFU for processing based on the request source                               |
-|            | Generate inst access fault      | Deliver to Icache or IFU for processing based on the request source                               |
+|            | Generate inst page fault        | 根据请求来源，分别交付给 Icache 或 IFU 处理                                                                      |
+|            | Generate inst guest page fault  | 根据请求来源，分别交付给 Icache 或 IFU 处理                                                                      |
+|            | Generate inst access fault      | 根据请求来源，分别交付给 Icache 或 IFU 处理                                                                      |
 | DTLB       |                                 |                                                                                                   |
-|            | Generates a load page fault     | Deliver to LoadUnits for processing                                                               |
-|            | Generate load guest page fault  | Deliver to LoadUnits for processing                                                               |
-|            | Generate store page fault       | Deliver to StoreUnits or AtomicsUnit for processing based on the request source                   |
+|            | Generates a load page fault     | 交付给 LoadUnits 进行处理                                                                                |
+|            | Generate load guest page fault  | 交付给 LoadUnits 进行处理                                                                                |
+|            | Generate store page fault       | 根据请求来源，分别交付给 StoreUnits 或 AtomicsUnit 处理                                                          |
 |            | Generate store guest page fault | Based on the request source, it is dispatched to either StoreUnits or AtomicsUnit for processing. |
-|            | Generate a load access fault    | Deliver to LoadUnits for processing                                                               |
-|            | Generate store access fault     | Deliver to StoreUnits or AtomicsUnit for processing based on the request source                   |
+|            | Generate a load access fault    | 交付给 LoadUnits 进行处理                                                                                |
+|            | Generate store access fault     | 根据请求来源，分别交付给 StoreUnits 或 AtomicsUnit 处理                                                          |
 | L2 TLB     |                                 |                                                                                                   |
-|            | Generate guest page fault       | Deliver to L1 TLB, which then dispatches for processing based on the request source               |
-|            | Generate page fault             | Deliver to L1 TLB, which then dispatches for processing based on the request source               |
-|            | Generate access fault           | Deliver to L1 TLB, which then dispatches for processing based on the request source               |
+|            | Generate guest page fault       | 交付给 L1 TLB，L1 TLB 根据请求来源交付处理                                                                      |
+|            | Generate page fault             | 交付给 L1 TLB，L1 TLB 根据请求来源交付处理                                                                      |
+|            | Generate access fault           | 交付给 L1 TLB，L1 TLB 根据请求来源交付处理                                                                      |
 |            | ECC check error                 | Invalidate the current entry, return a miss result, and restart Page Walk.                        |
 
 Additionally, according to the RISC-V manual, Page Fault has higher priority
